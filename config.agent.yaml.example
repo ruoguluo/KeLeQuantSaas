@@ -1,0 +1,13 @@
+# QuantSaaS LocalAgent Configuration
+# IMPORTANT: Copy this file to config.agent.yaml and fill in your real values.
+# config.agent.yaml is in .gitignore and will NOT be committed.
+
+saas_url: "http://localhost:8080"  # URL of your SaaS server
+email: "your-email@example.com"
+password: "your-password"
+
+exchange:
+  name: binance
+  api_key: "your-binance-api-key"       # Fill with your real Binance API key
+  secret_key: "your-binance-secret-key" # Fill with your real Binance secret key
+  sandbox: true                          # Set to false for production
