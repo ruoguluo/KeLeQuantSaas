@@ -1,0 +1,23 @@
+# Binaries
+bin/
+*.exe
+
+# Agent secrets
+config.agent.yaml
+
+# Environment
+*.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Go
+vendor/
+
+# Test
+coverage.out
