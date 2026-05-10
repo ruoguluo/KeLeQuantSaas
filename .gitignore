@@ -21,3 +21,10 @@ vendor/
 
 # Test
 coverage.out
+
+# Docker
+*.log
+
+# Node modules (frontend)
+web-frontend/node_modules/
+web-frontend/dist/

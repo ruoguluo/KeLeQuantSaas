@@ -1,0 +1,26 @@
+# Git
+.git
+.gitignore
+
+# Node
+web-frontend/node_modules
+web-frontend/dist
+
+# Go
+bin/
+vendor/
+
+# IDE
+.idea/
+.vscode/
+
+# Secrets
+config.agent.yaml
+*.env
+
+# OS
+.DS_Store
+
+# Docs
+docs/
+design/
