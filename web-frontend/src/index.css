@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-qs-bg: #0f1115;
+  --color-qs-surface: rgba(255, 255, 255, 0.04);
+  --color-qs-accent: #2dd4bf;
+  --color-qs-danger: #f87171;
+  --color-qs-warn: #fbbf24;
+  --color-qs-safe: #34d399;
+  --color-qs-info: #0ea5e9;
+  --color-qs-warm: #ff8c6b;
+  --color-qs-text: #e2e8f0;
+  --color-qs-text-secondary: #94a3b8;
+  --color-qs-text-muted: #64748b;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: #020617;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+/* Bento grid */
+.qs-bento-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .qs-bento-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .qs-bento-grid { grid-template-columns: repeat(4, 1fr); }
+}
