@@ -19,7 +19,19 @@
     "create": "创建",
     "start": "启动",
     "stop": "暂停",
-    "logout": "退出登录"
+    "logout": "退出登录",
+    "view": "查看",
+    "name": "名称",
+    "symbol": "交易对",
+    "type": "类型",
+    "created_at": "创建时间",
+    "actions": "操作",
+    "empty": "暂无数据",
+    "back": "返回",
+    "next": "下一步",
+    "submit": "提交",
+    "step": "步骤",
+    "spot": "现货"
   },
   "auth": {
     "login": "登录",
@@ -39,7 +51,10 @@
     "available_funds": "可用资金",
     "locked_assets": "封存资产",
     "overview": "策略概况",
-    "no_instances": "暂无策略实例"
+    "no_instances": "暂无策略实例",
+    "select_instance": "选择一个实例查看详情",
+    "nav_curve": "净值曲线",
+    "total_equity": "总权益"
   },
   "instance": {
     "running": "运行中",
@@ -49,7 +64,18 @@
     "initial_capital": "初始资金",
     "monthly_inject": "月度注资",
     "select_template": "选择策略模板",
-    "configure": "配置实例"
+    "configure": "配置实例",
+    "name_label": "实例名称",
+    "name_placeholder": "如：我的BTC策略",
+    "created_success": "实例创建成功",
+    "delete_confirm": "确定要删除此实例吗？",
+    "no_instances": "暂无实例，创建您的第一个实例",
+    "strategy_type": "策略"
+  },
+  "template": {
+    "title": "策略模板",
+    "description": "选择一个策略模板来创建新实例",
+    "create_from": "创建实例"
   },
   "evolution": {
     "optimize": "参数优化",
@@ -62,11 +88,51 @@
     "score": "综合评分",
     "max_drawdown": "最大回撤",
     "population_size": "种群大小",
-    "generations": "最大代数"
+    "generations": "最大代数",
+    "spawn_mode": "生成模式",
+    "inherit": "继承",
+    "random_once": "随机初始化",
+    "no_task": "当前无优化任务",
+    "running": "优化进行中",
+    "current_gen": "当前代数",
+    "best_score": "最佳分数",
+    "champion": "冠军",
+    "challenger": "挑战者",
+    "promote_confirm": "确定将此挑战者晋升为冠军？"
   },
   "agent": {
     "connected": "执行端已连接",
     "disconnected": "执行端未连接",
-    "last_heartbeat": "最后心跳"
+    "last_heartbeat": "最后心跳",
+    "status": "连接状态",
+    "setup_guide": "部署指南",
+    "step1": "在本地机器或服务器上安装 KeLeQuant 执行端",
+    "step2": "在设置页面获取 API Key 并配置执行端",
+    "step3": "启动执行端，它将自动连接到平台",
+    "api_configured": "API 已配置",
+    "api_not_configured": "API 未配置"
+  },
+  "backtest": {
+    "title": "回测",
+    "param_source": "参数来源",
+    "current_champion": "当前冠军",
+    "custom_json": "自定义 JSON",
+    "start_backtest": "开始回测",
+    "results": "回测结果",
+    "roi": "投资回报率",
+    "max_dd": "最大回撤",
+    "alpha": "Alpha",
+    "nav_chart": "净值曲线",
+    "no_results": "运行回测以查看结果"
+  },
+  "settings": {
+    "title": "设置",
+    "account": "账户信息",
+    "email": "邮箱",
+    "role": "角色",
+    "plan": "计划",
+    "language": "语言",
+    "chinese": "中文",
+    "english": "English"
   }
 }

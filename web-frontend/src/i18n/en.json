@@ -19,7 +19,19 @@
     "create": "Create",
     "start": "Start",
     "stop": "Stop",
-    "logout": "Logout"
+    "logout": "Logout",
+    "view": "View",
+    "name": "Name",
+    "symbol": "Symbol",
+    "type": "Type",
+    "created_at": "Created",
+    "actions": "Actions",
+    "empty": "No data",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "step": "Step",
+    "spot": "Spot"
   },
   "auth": {
     "login": "Login",
@@ -39,7 +51,10 @@
     "available_funds": "Available Funds",
     "locked_assets": "Locked Assets",
     "overview": "Strategy Overview",
-    "no_instances": "No strategy instances yet"
+    "no_instances": "No strategy instances yet",
+    "select_instance": "Select an instance to view details",
+    "nav_curve": "NAV Curve",
+    "total_equity": "Total Equity"
   },
   "instance": {
     "running": "Running",
@@ -49,7 +64,18 @@
     "initial_capital": "Initial Capital",
     "monthly_inject": "Monthly Injection",
     "select_template": "Select Template",
-    "configure": "Configure Instance"
+    "configure": "Configure Instance",
+    "name_label": "Instance Name",
+    "name_placeholder": "e.g. My BTC Strategy",
+    "created_success": "Instance created successfully",
+    "delete_confirm": "Are you sure you want to delete this instance?",
+    "no_instances": "No instances yet. Create your first one.",
+    "strategy_type": "Strategy"
+  },
+  "template": {
+    "title": "Strategy Templates",
+    "description": "Choose a strategy template to create a new instance",
+    "create_from": "Create Instance"
   },
   "evolution": {
     "optimize": "Optimize",
@@ -62,11 +88,51 @@
     "score": "Score",
     "max_drawdown": "Max Drawdown",
     "population_size": "Population Size",
-    "generations": "Max Generations"
+    "generations": "Max Generations",
+    "spawn_mode": "Spawn Mode",
+    "inherit": "Inherit",
+    "random_once": "Random Once",
+    "no_task": "No optimization task running",
+    "running": "Optimization in progress",
+    "current_gen": "Current Generation",
+    "best_score": "Best Score",
+    "champion": "Champion",
+    "challenger": "Challenger",
+    "promote_confirm": "Promote this challenger to champion?"
   },
   "agent": {
     "connected": "Agent Connected",
     "disconnected": "Agent Disconnected",
-    "last_heartbeat": "Last Heartbeat"
+    "last_heartbeat": "Last Heartbeat",
+    "status": "Connection Status",
+    "setup_guide": "Setup Guide",
+    "step1": "Install the KeLeQuant agent on your local machine or server",
+    "step2": "Configure the agent with your API key from the settings page",
+    "step3": "Start the agent and it will automatically connect to the platform",
+    "api_configured": "API Configured",
+    "api_not_configured": "API Not Configured"
+  },
+  "backtest": {
+    "title": "Backtesting",
+    "param_source": "Parameter Source",
+    "current_champion": "Current Champion",
+    "custom_json": "Custom JSON",
+    "start_backtest": "Start Backtest",
+    "results": "Results",
+    "roi": "Return on Investment",
+    "max_dd": "Max Drawdown",
+    "alpha": "Alpha",
+    "nav_chart": "NAV Chart",
+    "no_results": "Run a backtest to see results"
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account",
+    "email": "Email",
+    "role": "Role",
+    "plan": "Plan",
+    "language": "Language",
+    "chinese": "Chinese",
+    "english": "English"
   }
 }

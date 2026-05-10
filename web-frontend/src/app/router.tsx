@@ -3,10 +3,14 @@ import { AuthScaffold } from '../layouts/AuthScaffold'
 import { AppShell } from '../layouts/AppShell'
 import { LoginPage } from '../features/auth/LoginPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
-
-function Placeholder({ label }: { label: string }) {
-  return <div className="text-slate-400">{label} — Coming soon</div>
-}
+import { DashboardPage } from '../features/dashboard/DashboardPage'
+import { TemplatesPage } from '../features/strategies/TemplatesPage'
+import { InstanceListPage } from '../features/strategies/InstanceListPage'
+import { InstanceCreatePage } from '../features/strategies/InstanceCreatePage'
+import { EvolutionPage } from '../features/evolution/EvolutionPage'
+import { AgentsPage } from '../features/agents/AgentsPage'
+import { BacktestingPage } from '../features/backtesting/BacktestingPage'
+import { SettingsPage } from '../features/settings/SettingsPage'
 
 const router = createBrowserRouter([
   {
@@ -20,14 +24,14 @@ const router = createBrowserRouter([
     path: '/',
     element: <AppShell />,
     children: [
-      { index: true, element: <Placeholder label="Dashboard" /> },
-      { path: 'templates', element: <Placeholder label="Templates" /> },
-      { path: 'instances', element: <Placeholder label="Instances" /> },
-      { path: 'instances/new', element: <Placeholder label="New Instance" /> },
-      { path: 'evolution', element: <Placeholder label="Evolution" /> },
-      { path: 'agents', element: <Placeholder label="Agents" /> },
-      { path: 'backtesting', element: <Placeholder label="Backtesting" /> },
-      { path: 'settings', element: <Placeholder label="Settings" /> },
+      { index: true, element: <DashboardPage /> },
+      { path: 'templates', element: <TemplatesPage /> },
+      { path: 'instances', element: <InstanceListPage /> },
+      { path: 'instances/new', element: <InstanceCreatePage /> },
+      { path: 'evolution', element: <EvolutionPage /> },
+      { path: 'agents', element: <AgentsPage /> },
+      { path: 'backtesting', element: <BacktestingPage /> },
+      { path: 'settings', element: <SettingsPage /> },
     ],
   },
 ])
