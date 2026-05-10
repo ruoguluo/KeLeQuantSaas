@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "dashboard": "概览",
+    "templates": "策略模板",
+    "instances": "实例管理",
+    "evolution": "参数优化",
+    "agents": "执行端",
+    "backtesting": "回测",
+    "settings": "设置"
+  },
+  "common": {
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "delete": "删除",
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "create": "创建",
+    "start": "启动",
+    "stop": "暂停",
+    "logout": "退出登录"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "email": "邮箱",
+    "password": "密码",
+    "confirm_password": "确认密码",
+    "no_account": "没有账号？",
+    "has_account": "已有账号？",
+    "login_success": "登录成功",
+    "register_success": "注册成功"
+  },
+  "dashboard": {
+    "total_assets": "总资产",
+    "long_term_holding": "长期持仓",
+    "active_position": "活跃仓位",
+    "available_funds": "可用资金",
+    "locked_assets": "封存资产",
+    "overview": "策略概况",
+    "no_instances": "暂无策略实例"
+  },
+  "instance": {
+    "running": "运行中",
+    "stopped": "已暂停",
+    "error": "异常",
+    "create_new": "创建实例",
+    "initial_capital": "初始资金",
+    "monthly_inject": "月度注资",
+    "select_template": "选择策略模板",
+    "configure": "配置实例"
+  },
+  "evolution": {
+    "optimize": "参数优化",
+    "library": "基因库",
+    "candidate": "候选参数",
+    "current_best": "当前最优",
+    "retired": "历史归档",
+    "start_optimization": "启动优化",
+    "promote": "晋升为最优",
+    "score": "综合评分",
+    "max_drawdown": "最大回撤",
+    "population_size": "种群大小",
+    "generations": "最大代数"
+  },
+  "agent": {
+    "connected": "执行端已连接",
+    "disconnected": "执行端未连接",
+    "last_heartbeat": "最后心跳"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "templates": "Templates",
+    "instances": "Instances",
+    "evolution": "Evolution",
+    "agents": "Agents",
+    "backtesting": "Backtesting",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "create": "Create",
+    "start": "Start",
+    "stop": "Stop",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "no_account": "Don't have an account?",
+    "has_account": "Already have an account?",
+    "login_success": "Login successful",
+    "register_success": "Registration successful"
+  },
+  "dashboard": {
+    "total_assets": "Total Assets",
+    "long_term_holding": "Long-term Holdings",
+    "active_position": "Active Positions",
+    "available_funds": "Available Funds",
+    "locked_assets": "Locked Assets",
+    "overview": "Strategy Overview",
+    "no_instances": "No strategy instances yet"
+  },
+  "instance": {
+    "running": "Running",
+    "stopped": "Stopped",
+    "error": "Error",
+    "create_new": "Create Instance",
+    "initial_capital": "Initial Capital",
+    "monthly_inject": "Monthly Injection",
+    "select_template": "Select Template",
+    "configure": "Configure Instance"
+  },
+  "evolution": {
+    "optimize": "Optimize",
+    "library": "Gene Library",
+    "candidate": "Candidate",
+    "current_best": "Current Best",
+    "retired": "Retired",
+    "start_optimization": "Start Optimization",
+    "promote": "Promote to Best",
+    "score": "Score",
+    "max_drawdown": "Max Drawdown",
+    "population_size": "Population Size",
+    "generations": "Max Generations"
+  },
+  "agent": {
+    "connected": "Agent Connected",
+    "disconnected": "Agent Disconnected",
+    "last_heartbeat": "Last Heartbeat"
+  }
+}
