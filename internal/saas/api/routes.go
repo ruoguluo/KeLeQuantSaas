@@ -1,6 +1,10 @@
 package api
 
 import (
+	"net/http"
+	"os"
+	"path/filepath"
+
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
@@ -68,4 +72,35 @@ func SetupRoutes(router *gin.Engine, cfg RouterConfig) {
 
 	// WebSocket route
 	router.GET("/ws/agent", cfg.Hub.HandleConnection)
+
+	// Static file serving for SPA frontend
+	// Serves web-frontend/dist/ and falls back to index.html for client-side routing
+	setupStaticServing(router)
+}
+
+// setupStaticServing serves the React SPA from web-frontend/dist/.
+// API routes take precedence since they're registered first.
+func setupStaticServing(router *gin.Engine) {
+	distPath := "web-frontend/dist"
+	if _, err := os.Stat(distPath); os.IsNotExist(err) {
+		return // No frontend build available, skip
+	}
+
+	// Serve static assets
+	router.Static("/assets", filepath.Join(distPath, "assets"))
+
+	// Serve index.html for all non-API, non-asset routes (SPA fallback)
+	indexHTML := filepath.Join(distPath, "index.html")
+	router.NoRoute(func(c *gin.Context) {
+		// Don't serve index.html for API routes
+		if len(c.Request.URL.Path) >= 4 && c.Request.URL.Path[:4] == "/api" {
+			c.JSON(http.StatusNotFound, gin.H{"error": "not found"})
+			return
+		}
+		if c.Request.URL.Path == "/ws/agent" {
+			c.JSON(http.StatusNotFound, gin.H{"error": "not found"})
+			return
+		}
+		c.File(indexHTML)
+	})
 }
