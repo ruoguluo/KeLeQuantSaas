@@ -9,12 +9,17 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/auth"
-	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/config"
-	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/kline"
-	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/store"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
+
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/api"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/auth"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/config"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/cron"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/instance"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/kline"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/store"
+	"github.com/KeLeQuantSaas/KeLeQuantSaas/internal/saas/ws"
 )
 
 func main() {
@@ -33,7 +38,7 @@ func main() {
 	}
 	logger.Info("Config loaded", zap.String("app_role", cfg.AppRole))
 
-	// 3. Connect to database
+	// 3. Connect to database + AutoMigrate
 	db, err := store.NewDB(cfg.Database)
 	if err != nil {
 		logger.Fatal("Failed to connect to database", zap.Error(err))
@@ -48,11 +53,20 @@ func main() {
 	defer redisClient.Close()
 	logger.Info("Redis connected")
 
-	// 5. Initialize auth service
-	authSvc := auth.NewService(cfg.JWT.Secret, cfg.JWT.ExpiryHours)
-	_ = authSvc // Will be used by API handlers in later phases
+	// 5. Initialize auth service (with DB for register/login)
+	authSvc := auth.NewService(cfg.JWT.Secret, cfg.JWT.ExpiryHours, db)
 
-	// 6. Start K-line sync service (background)
+	// 6. Initialize WebSocket Hub
+	hub := ws.NewHub(authSvc, db, logger)
+
+	// 7. Initialize Instance Manager
+	manager := instance.NewManager(db, hub, logger)
+
+	// 8. Initialize Cron Scheduler and start
+	scheduler := cron.NewScheduler(db, manager, logger)
+	scheduler.Start()
+
+	// 9. Start K-line sync service (background)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -68,13 +82,22 @@ func main() {
 		syncSvc.RunContinuousSync(ctx, 1*time.Minute)
 	}()
 
-	// 7. Set up Gin router (minimal for now)
+	// 10. Set up Gin router
 	router := gin.Default()
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "role": cfg.AppRole})
 	})
 
-	// 8. Start HTTP server
+	// 11. Register all API routes
+	api.SetupRoutes(router, api.RouterConfig{
+		AuthSvc: authSvc,
+		Manager: manager,
+		Hub:     hub,
+		DB:      db,
+		AppRole: cfg.AppRole,
+	})
+
+	// 12. Start HTTP server
 	srv := &http.Server{
 		Addr:    fmt.Sprintf(":%d", cfg.Server.Port),
 		Handler: router,
@@ -87,14 +110,20 @@ func main() {
 		}
 	}()
 
-	// 9. Graceful shutdown
+	// 13. Graceful shutdown
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 	logger.Info("Shutting down...")
 
-	cancel() // Stop K-line sync
+	// Stop cron scheduler
+	cronCtx := scheduler.Stop()
+	<-cronCtx.Done()
 
+	// Cancel K-line sync
+	cancel()
+
+	// Shutdown HTTP server
 	shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer shutdownCancel()
 
