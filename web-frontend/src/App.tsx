@@ -1,8 +1,20 @@
-function App() {
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { I18nProvider } from './i18n'
+import { AuthProvider } from './app/AuthProvider'
+import { AppRouter } from './app/router'
+
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
+})
+
+export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-qs-accent">QuantSaaS</h1>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <I18nProvider>
+        <AuthProvider>
+          <AppRouter />
+        </AuthProvider>
+      </I18nProvider>
+    </QueryClientProvider>
   )
 }
-export default App
